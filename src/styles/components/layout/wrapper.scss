@@ -354,9 +354,6 @@
       max-width: 46rem;
 
       &_item {
-        border-left: 3px solid variables.$peru;
-        padding-left: 1rem;
-
         &__head {
           @include mixins.flex(row);
           align-items: baseline;
