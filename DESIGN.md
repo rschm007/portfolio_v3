@@ -62,10 +62,6 @@ typography:
     fontSize: "12px"
     fontWeight: 600
     letterSpacing: "0.6px"
-  label-compact:
-    fontFamily: "UniversLT57CondensedRegular, sans-serif"
-    fontSize: "15px"
-    fontWeight: 500
 rounded:
   xs: "4px"
   sm: "6px"
@@ -79,6 +75,7 @@ spacing:
   md: "1.5rem"
   lg: "2rem"
   xl: "2.5rem"
+  gutter-phone: "5%"
 components:
   button-primary:
     backgroundColor: "{colors.ember-bright}"
@@ -109,6 +106,11 @@ components:
     textColor: "{colors.moonlit-sage}"
     rounded: "{rounded.sm}"
     padding: "0.65rem 0.9rem"
+  marquee-toggle:
+    backgroundColor: "rgba(189, 214, 190, 0.06)"
+    textColor: "{colors.moonlit-sage}"
+    rounded: "{rounded.pill}"
+    size: "44px"
 ---
 
 # Design System: Robert Schmahl — Portfolio
@@ -135,14 +137,14 @@ The palette is a small, warm accent against a near-black night-blue ground, kept
 - **Ember Bright** (`#ff7800`): The one accent color in the system. Used for the "Let's talk" FAB, the contact form submit button, hero `h1` text on most pages, process-step numerals, case-study titles/stat values, and every hover-glow (`filter: drop-shadow(...)` in this hue). Its outsized share of use is deliberate — it is the fire.
 
 ### Secondary
-- **Warm Peru** (`#da9e6e`): A dustier, quieter warm tone used for page subtitles/taglines, the animated hover-underline under ghost links (`linkButton`/`downloadButton`), testimonial quote marks, services CTA copy, and the experience-item accent border. Reads as "firelight on skin/wood" next to Ember Bright's "flame."
+- **Warm Peru** (`#da9e6e`): A dustier, quieter warm tone used for page subtitles/taglines, the animated hover-underline under ghost links (`linkButton`/`downloadButton`), testimonial quote marks, and services CTA copy. Reads as "firelight on skin/wood" next to Ember Bright's "flame."
 
 ### Tertiary
 - **Campfire Maroon** (`#7c1414`) / **Campfire Maroon Deep** (`#520e0e`): Reserved for the About-page flip cards — the 6px card border and back-face icon/text color, always paired with a Peru-colored card face. Not used elsewhere; scoped to that one signature component.
 
 ### Neutral
-- **Forest Night** (`#010b12`): The page's true background — set on `body`, the fixed `.wrapper.background` layer, and (on mobile) forced onto cards as an opaque backdrop when blur is stripped.
-- **Ember-lit Charcoal** (`#0b1c26`): A slightly lighter surface neutral used where a panel needs to read as solid on mobile (opaque testimonial/project cards) or as a badge backdrop (the featured project's logo tile, `#0b232d`).
+- **Forest Night** (`#010b12`): The page's true background — set on `body` and the fixed `.wrapper.background` layer, and the solid backing of the phone hamburger and its flyout menu.
+- **Ember-lit Charcoal** (`#0b1c26`): A slightly lighter surface neutral that makes panels read as solid on phones: every Work and Services card, plus the testimonials, uses it once blur is stripped. Also the base of the featured project's logo tile (`#0b232d`).
 - **Moonlit Sage** (`#bdd6be`): The default text-on-dark color — body copy, card copy, nav links, form labels/inputs, most non-hero headings. Also the default `::selection` background (paired with Soot Black text).
 - **Soot Black** (`#181a18`): Used only as the text color inside `::selection` highlights against the bright accents (Ember Bright, Moonlit Sage, Warm Peru selections).
 - **Deep Night Blue** (`#031e25`): Text-on-accent — the dark text color sat on top of Ember Bright pills (FAB label, submit button label, process-step numeral) where dark text reads better than light.
@@ -176,7 +178,7 @@ Font Awesome `<svg>` icons are sized with a plain `font-size` on the icon itself
 
 The site is a fixed, full-viewport night scene (`.wrapper.background`, `#010b12`) with per-page content layers (`#main`, `#about`, `#work`, `#services`, `#contact`, case-study) stacked above it (`z-index: 20`) and scrolling independently where content overflows. Page headers/hero content are indented `margin-left: 10%` from the left edge on desktop and constrained to `calc(100vw - 60%)` (roughly a left-aligned two-column feel, campfire occupying the right side). Section rhythm is generous and consistent: `padding-top: 6.5rem` clears the fixed nav on About/Work/Services/Contact/case-study pages; sections are separated by `2–2.5rem` margins; card grids use `1.5rem` gaps.
 
-Responsive behavior collapses at `phone-only` (`max-width: 599px` — see `_mixins.scss` `for-size`): hero widths go to 80%, the campfire scales down (`0.6`) and repositions, the nav collapses to a hamburger + flyout menu, and cards/testimonials switch from frosted glass to opaque fills (`#010b12` / `#0b1c26`) since the fixed campfire sits directly behind scrolling content with no way to blur it out of view. Named breakpoints (`_variables.scss`): 600 / 768 / 1024 / 1200 / 1600px; the actual `for-size` mixin used site-wide runs phone-only (≤599px), tablet-portrait-up (600–1100px), tablet-landscape-up (≥900px), desktop-up (≥1200px), big-desktop-up (≥1800px).
+Responsive behavior collapses at `phone-only` (`max-width: 599px` — see `_mixins.scss` `for-size`). Every page and section aligns to one shared phone gutter (`$phone-gutter`, 5%), so the left edge is identical from Home to the case studies; the Home hero alone stays at 80% width to keep its copy clear of the campfire. The campfire scales down (`0.6`) and repositions, the nav collapses to a hamburger + flyout menu, and cards/testimonials switch from frosted glass to opaque Ember-lit Charcoal (`#0b1c26`) since the fixed campfire sits directly behind scrolling content with no way to blur it out of view. Scroll containers end with `6rem` of bottom padding so the last lines clear the floating "Let's talk" pill, and every tappable control reaches a 44px target (inline paragraph links excepted). Named breakpoints (`_variables.scss`): 600 / 768 / 1024 / 1200 / 1600px; the actual `for-size` mixin used site-wide runs phone-only (≤599px), tablet-portrait-up (600–1100px), tablet-landscape-up (≥900px), desktop-up (≥1200px), big-desktop-up (≥1800px).
 
 ## Elevation & Depth
 
@@ -192,7 +194,7 @@ A hybrid system: soft ambient drop shadows ground panels against the scene at re
 
 ## Shapes
 
-Two silhouettes cover almost everything: a **999px pill** for anything that acts like a call to action or a tag (FAB, submit button, "Case study →" link, tech-stack chips, the "coming soon" badge), and a **10px rounded rectangle** for content panels (project cards, about-cards, testimonials, the contact form). Inputs use a tighter 6px radius; the logo badge inside project cards uses 14px; the About flip-card's icon face and the services step-numeral use a full circle. Borders are thin and low-opacity on glass panels (`rgba(189,214,190,0.12–0.22)` on Moonlit Sage) so they read as a hairline against the scene, versus a solid, saturated 2–6px border reserved for the two accent-bordered components (the featured card's Ember ring, the About card's Maroon frame, the case-study-link's Ember Bright outline).
+Two silhouettes cover almost everything: a **999px pill** for anything that acts like a call to action or a tag (FAB, submit button, "Case study →" link, tech-stack chips, the marquee pause button), and a **10px rounded rectangle** for content panels (project cards, about-cards, testimonials, the contact form). Inputs use a tighter 6px radius; the logo badge inside project cards uses 14px; the About flip-card's icon face and the services step-numeral use a full circle. Borders are thin and low-opacity on glass panels (`rgba(189,214,190,0.12–0.22)` on Moonlit Sage) so they read as a hairline against the scene, versus a solid, saturated 2–6px border reserved for the two accent-bordered components (the featured card's Ember ring, the About card's Maroon frame, the case-study-link's Ember Bright outline).
 
 **Exemption:** the hand-built campfire (rocks, logs, flame blobs) is organic signature art, not UI chrome — its radii (20px log ends, 95px rounded rock-shadow caps), its one-off ember shade (`#ff915b`, a mid-tone between Fire Bright and Fire Medium used only on a single flame highlight), and its log-gradient color (`#e66465`, faded into Dark Olive Green for the seven angled logs) sit outside the panel/pill scale and the documented palette on purpose. Don't extend any of these to real UI elements.
 
@@ -203,6 +205,8 @@ Two silhouettes cover almost everything: a **999px pill** for anything that acts
 - **Primary:** Ember Bright fill, Deep Night Blue text, `0.85rem 1.4rem` padding (FAB, form submit) — always paired with the firelight hover glow plus `scale(1.04–1.05)`. The homepage hero's "See my work" CTA is the same primary treatment applied to the outline-accent pill's padding/shape (`8px 1rem`) rather than the FAB's — a filled variant of that link, not a new shape.
 - **Outline-accent:** Transparent fill, 2px Ember Bright border, Ember Bright text, `8px 1rem` padding (the "Case study →" link) — same glow-on-hover treatment as primary.
 - **Ghost:** Transparent background, Moonlit Sage text/icon, no border (`link_button`, `download_button`). Hover reveals an underline sized exactly to the label (Peru-colored) plus an icon scale-up and a brightness boost — never a background fill.
+- **Touch size:** On phones every button and link reaches a 44px-tall target (ghost links, the resume download, case-study links, "Case study" pills); the stacked nav flyout keeps its own compact rows.
+- **Floating "Let's talk" pill:** On phones it tucks away (fades and drops 24px) while the visitor scrolls down and returns on scroll up or near the top, so it never sits on text being read; it never hides while it has keyboard focus.
 
 ### Chips
 - **Style:** Low-opacity Sage fill (`rgba(189,214,190,0.06)`) with a matching hairline border, pill radius, Moonlit Sage text at 12px — used for tech-stack tags on Work cards and experience items.
@@ -210,21 +214,25 @@ Two silhouettes cover almost everything: a **999px pill** for anything that acts
 
 ### Cards / Containers
 - **Corner Style:** 10px radius.
-- **Background:** No opaque fill by default — `backdrop-filter: blur(3px) brightness(130%)` over the night scene (frosted glass), forced opaque (`#010b12` / `#0b1c26`) on mobile and inside the Services testimonial block. The About flip-card is the exception: its two faces are solid Warm Peru.
+- **Background:** No opaque fill by default — `backdrop-filter: blur(3px) brightness(130%)` over the night scene (frosted glass), forced opaque Ember-lit Charcoal (`#0b1c26`) on mobile and inside the Services testimonial block. The About flip-card is the exception: its two faces are solid Warm Peru.
 - **Shadow Strategy:** Panel-ambient at rest (see Elevation); hover scales to 102% and increases the backdrop brightness to 150% rather than adding a new shadow.
 - **Border:** None by default; the one "featured" project card adds a translucent Ember Bright ring.
 - **Internal Padding:** `1.75rem`.
 
 ### Inputs / Fields
 - **Style:** Dark translucent fill (`rgba(0,0,0,0.28)`), 6px radius, hairline Sage border (`rgba(189,214,190,0.22)`), Moonlit Sage text and placeholder (at reduced opacity).
+- **Size:** 16px text on phones, so iOS Safari does not zoom the page on focus; the Contact form fills its container at that width.
 - **Focus:** Border shifts to Ember Bright plus a soft matching outer glow (`box-shadow: 0 0 0 3px rgba(255,153,51,0.18)`); no default browser outline.
 - **Error:** Ember Bright, 12px text below the field.
 
 ### Navigation
-- Fixed top-left, always-visible pill menu on desktop with content-width links, `backdrop-filter: blur(25px)`, and the same panel-ambient shadow as other glass surfaces. Ghost-link styling and hover underline apply to nav items exactly as elsewhere. On phone-only, the menu collapses behind an animated hamburger-to-X toggle and becomes a solid (`#010b12`) vertical flyout — blur is dropped so the campfire behind it doesn't degrade legibility.
+- Fixed top-left, always-visible pill menu on desktop with content-width links, `backdrop-filter: blur(25px)`, and the same panel-ambient shadow as other glass surfaces. Ghost-link styling and hover underline apply to nav items exactly as elsewhere. On phone-only, the menu collapses behind an animated hamburger-to-X toggle and becomes a solid (`#010b12`) vertical flyout — blur is dropped so the campfire behind it doesn't degrade legibility. The hamburger itself sits on an opaque, hairline-bordered rounded backing with its three bars centred in it, so scrolling copy passes behind a clean control instead of colliding with loose bars.
+
+### Marquee toggle
+- A 44px round pause/play button beside the "Where my work reaches" title, in the chip's hairline-Sage glass style, with the standard firelight glow and a Moonlit Sage focus ring. It pauses the auto-scrolling logo carousel on touch (WCAG 2.2.2); it hides itself when the OS asks for reduced motion, since the marquee is already static then.
 
 ### The Night Scene (signature)
-The fixed background composite — treeline silhouette (`treeline.svg`), a procedurally-scattered star field (`box-shadow`-generated points animated with a slow drift), a full moon (`moon-full.svg`), and a hand-built CSS campfire (smoke via masked/animated SVG paths, flame built from layered radial-gradient blobs in a small fire palette — `#ff7800`/`#f36200`/`#d63603`/`#d43322`/`#ef5a00` — plus five rock shapes and seven angled logs) is the site's defining custom component. It repositions/hides per page (pushed off-canvas on Work and case-study pages so long-form reading isn't fighting the flame) and respects `prefers-reduced-motion` by freezing all loop animations site-wide.
+The fixed background composite — treeline silhouette (`treeline.svg`), a procedurally-scattered star field (`box-shadow`-generated points animated with a slow drift), a full moon (`moon-full.svg`), and a hand-built CSS campfire (smoke via masked/animated SVG paths, flame built from layered radial-gradient blobs in a small fire palette — `#ff7800`/`#f36200`/`#d63603`/`#d43322`/`#ef5a00` — plus five rock shapes and seven angled logs) is the site's defining custom component. It repositions/hides per page (pushed off-canvas on Work and case-study pages so long-form reading isn't fighting the flame). On phones the moon is muted there (25% opacity, no white glow) because long-form text scrolls across it, and the scrolling content layers always sit above the fixed star field. It respects `prefers-reduced-motion` by freezing all loop animations site-wide.
 
 ## Do's and Don'ts
 
@@ -234,9 +242,14 @@ The fixed background composite — treeline silhouette (`treeline.svg`), a proce
 - **Do** build new panels as frosted glass over the night scene (`backdrop-filter: blur`) rather than opaque fills, and fall back to an opaque neutral (`#010b12`/`#0b1c26`) only where the fixed campfire sits directly behind scrolling content (mobile, or dense text blocks that need a legibility halo).
 - **Do** keep the pill (999px) for CTA/tag-shaped elements and 10px rounded rectangles for panels; don't mix in a third radius scale.
 - **Do** respect `prefers-reduced-motion` for any new decorative animation, matching the existing site-wide neutralization.
+- **Do** keep entrances to a short ease-out (300ms, from a 16px offset) so content is readable almost immediately; the shared values live in `src/components/motion.ts`.
+- **Do** align new phone layouts to the shared 5% gutter, and give any new tappable control a 44px target (inline paragraph links excepted).
+- **Do** put any auto-moving content behind a pause control that works on touch.
 
 ### Don't:
 - **Don't** introduce a second saturated accent color alongside Ember Bright — Peru and Maroon exist specifically as muted/secondary, not competing accents.
 - **Don't** signal interactive state with a fill-color swap or a darkening shadow — this system's signature is a colored glow, not a tonal shift.
 - **Don't** rely on the `UniversLT57CondensedRegular` body font as if it renders — it is not loaded anywhere in the build (only Montserrat is fetched from Google Fonts), so body text is actually rendering in the browser's generic sans-serif fallback today. Fix the load or set the fallback stack intentionally; don't design new copy-heavy surfaces assuming a distinct branded body face is present.
 - **Don't** add hard-edged, high-offset "neobrutalist" shadows — every shadow in this system is soft/ambient or a diffuse colored glow.
+- **Don't** put a blur or drop-shadow filter with an oversized region on a full-viewport layer (the treeline SVG once did, at roughly 20,000 × 10,000px). Mobile browsers silently drop the whole layer instead of rendering it.
+- **Don't** let a fixed decorative layer paint over content: scrolling page layers need their own stacking context above the stars, moon and campfire.
