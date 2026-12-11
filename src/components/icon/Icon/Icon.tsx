@@ -15,6 +15,8 @@ import {
 	faCartShopping,
 	faUpRightFromSquare,
 	faBookOpen,
+	faPause,
+	faPlay,
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
 
@@ -39,6 +41,8 @@ const ICONS: Record<string, IconDefinition> = {
 	// old alias fa-external-link-alt maps to the FA6 canonical icon
 	"external-link-alt": faUpRightFromSquare,
 	"book-open": faBookOpen,
+	pause: faPause,
+	play: faPlay,
 	github: faGithub,
 	"linkedin-in": faLinkedinIn,
 };

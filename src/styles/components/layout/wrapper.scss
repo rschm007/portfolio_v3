@@ -239,6 +239,10 @@
 
   // work page
   #work {
+    // own stacking context above the fixed star layer, otherwise the stars
+    // paint over the non-positioned text and cards
+    position: relative;
+    z-index: 20;
     // nudge the header down so it clears the fixed nav (matches #about)
     padding-top: 6.5rem;
     padding-bottom: 4rem;
@@ -265,6 +269,18 @@
           $align: left
         );
         margin: 0 0 1.25rem;
+      }
+
+      &__head {
+        @include mixins.flex($direction: row);
+        align-items: center;
+        justify-content: space-between;
+        column-gap: 1rem;
+        margin: 0 0 1.25rem;
+
+        .work_section__title {
+          margin: 0;
+        }
       }
 
       &__lead {
@@ -299,6 +315,31 @@
       );
     }
 
+    // WCAG 2.2.2: auto-moving content needs a pause control that works on touch
+    .marquee_toggle {
+      @include mixins.flex($direction: row);
+      @include mixins.width-height($width: 44px, $height: 44px);
+      @include mixins.transition($time-in: 0.2s);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(189, 214, 190, 0.22);
+      border-radius: 999px;
+      background-color: rgba(189, 214, 190, 0.06);
+      color: variables.$moonSilver;
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        filter: drop-shadow(0 0 12px rgba(255, 120, 0, 0.5));
+      }
+
+      &:focus-visible {
+        outline: 3px solid variables.$moonSilver;
+        outline-offset: 3px;
+      }
+    }
+
     .logo_track {
       @include mixins.flex($direction: row);
       align-items: center;
@@ -307,7 +348,8 @@
       animation: logo-scroll 50s linear infinite;
 
       // let visitors stop the scroll to read a logo
-      &:hover {
+      &:hover,
+      &.is_paused {
         animation-play-state: paused;
       }
     }
@@ -497,6 +539,21 @@
       margin-top: 5rem;
     }
 
+    // grow the company link's hit area without moving the row's baseline
+    #work .experience_item__company:is(a) {
+      padding-block: 0.6rem;
+      margin-block: -0.6rem;
+    }
+
+    // last lines can scroll clear of the fixed "Let's talk" pill
+    #about,
+    #work,
+    #services,
+    #contact,
+    #case-study {
+      padding-bottom: 6rem;
+    }
+
     #about {
       margin-top: 2rem;
     }
@@ -533,9 +590,10 @@
       }
     }
 
-    // the bright moon sits behind the scrolling Experience text; mute it so
-    // the copy stays readable as it passes over
-    #work ~ .moon {
+    // the bright moon sits behind scrolling long-form text; mute it so the
+    // copy stays readable as it passes over
+    #work ~ .moon,
+    #case-study ~ .moon {
       opacity: 0.25;
       filter: none;
     }
@@ -568,5 +626,9 @@
 
   #work .logo_marquee {
     overflow-x: auto;
+  }
+
+  #work .marquee_toggle {
+    display: none;
   }
 }

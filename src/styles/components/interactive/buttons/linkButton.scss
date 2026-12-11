@@ -65,3 +65,11 @@
     }
   }
 }
+
+// 44px touch target on phones; the stacked nav menu keeps its compact rows
+@include mixins.for-size(phone-only) {
+  .link_button:not(.nav_link) {
+    min-height: 44px;
+    align-items: center;
+  }
+}

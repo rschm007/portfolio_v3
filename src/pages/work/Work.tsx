@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
 	Wrapper,
@@ -40,6 +41,8 @@ const brands: { name: string; logo?: string }[] = [
 ];
 
 export const Work = () => {
+	const [marqueePaused, setMarqueePaused] = useState(false);
+
 	return (
 		<Wrapper id="work" as="main">
 			<PageMeta title="Work" />
@@ -163,9 +166,24 @@ export const Work = () => {
 			</section>
 
 			<section className="work_section">
-				<h2 className="work_section__title">Where my work reaches</h2>
+				<div className="work_section__head">
+					<h2 className="work_section__title">Where my work reaches</h2>
+					<button
+						type="button"
+						className="marquee_toggle"
+						aria-label="Pause logo scroll"
+						aria-pressed={marqueePaused}
+						onClick={() => setMarqueePaused((paused) => !paused)}>
+						<Icon
+							className={
+								marqueePaused ? "fa-solid fa-play" : "fa-solid fa-pause"
+							}
+						/>
+					</button>
+				</div>
 				<div className="logo_marquee">
-					<div className="logo_track">
+					<div
+						className={`logo_track${marqueePaused ? " is_paused" : ""}`}>
 						{[...brands, ...brands].map((brand, i) => (
 							<div
 								className="brand"
