@@ -223,3 +223,22 @@
     margin: 0 5%;
   }
 }
+
+@include mixins.for-size(phone-only) {
+  #case-study {
+    .case_study {
+      margin-inline: variables.$phone-gutter;
+    }
+
+    .case_study__back,
+    .case_study__links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .case_study__back {
+      margin-bottom: 0.5rem;
+    }
+  }
+}

@@ -33,6 +33,9 @@ $rockLight: #917472;
 $heading: "Montserrat", sans-serif;
 $body: "UniversLT57CondensedRegular", sans-serif;
 
+// horizontal page gutter on phones: every page and section aligns to it
+$phone-gutter: 5%;
+
 // media breakpoints
 $media-small-phones: 600px;
 $media-tablet-portrait: 768px;

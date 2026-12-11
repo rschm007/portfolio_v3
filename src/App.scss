@@ -183,4 +183,9 @@ textarea {
   h1 {
     @include mixins.font($size: 55px);
   }
+
+  .case_study_link {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
 }

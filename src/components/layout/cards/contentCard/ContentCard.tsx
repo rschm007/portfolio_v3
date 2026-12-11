@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CardProps } from "@types";
 import { motion } from "framer-motion";
 import { Icon } from "../../../icon";
+import { ENTRANCE_OFFSET_Y, ENTRANCE_TRANSITION } from "../../../motion";
 
 // children is optional here (cards may have buttons, a badge, or nothing)
 export interface ContentCardProps extends Omit<CardProps, "children"> {
@@ -32,9 +33,9 @@ export const ContentCard = ({
 	initialOpacity = 0,
 	animateOpacity = 1,
 	exitOpacity = 0,
-	initialY = -50,
+	initialY = ENTRANCE_OFFSET_Y,
 	animateY = 0,
-	exitY = -50,
+	exitY = ENTRANCE_OFFSET_Y,
 	children,
 }: ContentCardProps) => {
 	return (
@@ -43,7 +44,8 @@ export const ContentCard = ({
 			id={id}
 			initial={{ opacity: initialOpacity, y: initialY }}
 			animate={{ opacity: animateOpacity, y: animateY }}
-			exit={{ opacity: exitOpacity, y: exitY }}>
+			exit={{ opacity: exitOpacity, y: exitY }}
+			transition={ENTRANCE_TRANSITION}>
 			{(imgSrc || icon) && (
 				<div className="card__logo">
 					{imgSrc ? (

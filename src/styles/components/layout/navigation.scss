@@ -127,9 +127,39 @@ nav {
   nav .navigation {
     .nav_button {
       display: block;
-      background-color: variables.$forestNight;
-      border-radius: 10px;
+      background-color: transparent;
       transform: translateY(-12px);
+
+      // opaque rounded backing, drawn deliberately around the bars so scrolling
+      // copy passes behind a clean control instead of colliding with loose bars
+      // (the button's transform gives it its own stacking context)
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 -0.5rem;
+        z-index: -1;
+        border: 1px solid rgba(189, 214, 190, 0.22);
+        border-radius: 14px;
+        background-color: variables.$forestNight;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5);
+      }
+
+      // closed: centre the three bars in the backing (the open X is already
+      // centred by the rules below)
+      &:not(.open) span {
+        &:nth-child(1),
+        &:nth-child(2) {
+          top: 0.925rem;
+        }
+        &:nth-child(3),
+        &:nth-child(4) {
+          top: 1.625rem;
+        }
+        &:nth-child(5),
+        &:nth-child(6) {
+          top: 2.325rem;
+        }
+      }
 
       &.open {
         span {

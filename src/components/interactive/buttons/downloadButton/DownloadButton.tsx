@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ButtonProps } from "@types";
 import { Icon } from "../../../icon";
+import { ENTRANCE_OFFSET_Y, ENTRANCE_TRANSITION } from "../../../motion";
 
 export const DownloadButton = ({
 	className = "",
@@ -12,9 +13,9 @@ export const DownloadButton = ({
 	initialOpacity = 0,
 	animateOpacity = 1,
 	exitOpacity = 0,
-	initialY = -50,
+	initialY = ENTRANCE_OFFSET_Y,
 	animateY = 0,
-	exitY = -50,
+	exitY = ENTRANCE_OFFSET_Y,
 }: ButtonProps) => {
 	const downloadFile = () => {
 		window.open(href, "_blank");
@@ -27,6 +28,7 @@ export const DownloadButton = ({
 			initial={{ opacity: initialOpacity, y: initialY }}
 			animate={{ opacity: animateOpacity, y: animateY }}
 			exit={{ opacity: exitOpacity, y: exitY }}
+			transition={ENTRANCE_TRANSITION}
 			onClick={downloadFile}
 		>
 			{iconClassName && <Icon className={iconClassName} />}

@@ -122,10 +122,21 @@
 
   .header_main__hero,
   .header_about__hero,
-  .header_contact__hero,
   .header_services__hero,
   .header_work__hero {
+    width: 100% - 2 * variables.$phone-gutter;
+    margin-left: variables.$phone-gutter;
+  }
+
+  // the Home hero stays narrower so its copy keeps clear of the campfire
+  .header_main__hero {
     width: 80%;
+  }
+
+  // Contact's gutter comes from .contact_container; the hero (and the form
+  // nested in it) fills that container
+  .header_contact__hero {
+    width: 100%;
   }
 
   .header_main__hero .buttons {

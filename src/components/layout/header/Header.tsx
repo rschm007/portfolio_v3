@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { PropsWithChildrenRequired } from "@types";
+import { ENTRANCE_OFFSET_Y, ENTRANCE_TRANSITION } from "../../motion";
 
 export interface HeaderProps extends PropsWithChildrenRequired {
 	content: string;
@@ -23,9 +24,10 @@ export const Header = ({
 		// screen-reader users.
 		<motion.div
 			className={className}
-			initial={{ opacity: 0, y: -50 }}
+			initial={{ opacity: 0, y: ENTRANCE_OFFSET_Y }}
 			animate={{ opacity: 1, y: 0 }}
-			exit={{ opacity: 0, y: -50 }}>
+			exit={{ opacity: 0, y: ENTRANCE_OFFSET_Y }}
+			transition={ENTRANCE_TRANSITION}>
 			<Tag>{content}</Tag>
 
 			{children}

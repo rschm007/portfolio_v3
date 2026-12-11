@@ -34,6 +34,10 @@
       background: variables.$moonSilver;
       color: variables.$offBlack;
     }
+
+    @include mixins.for-size(phone-only) {
+      margin-left: 0;
+    }
   }
 
   &.contact_subtitle__links {

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
 import { useRef, useState } from "react";
 import { sendForm } from "@emailjs/browser";
+import { ENTRANCE_OFFSET_Y, ENTRANCE_TRANSITION } from "../../components/motion";
 import {
 	Wrapper,
 	Header,
@@ -184,9 +185,10 @@ export const Contact = () => {
 				</Header>
 
 				<motion.div
-					initial={{ opacity: 0, y: -50 }}
+					initial={{ opacity: 0, y: ENTRANCE_OFFSET_Y }}
 					animate={{ opacity: 1, y: 0 }}
-					exit={{ opacity: 0, y: -50 }}
+					exit={{ opacity: 0, y: ENTRANCE_OFFSET_Y }}
+					transition={ENTRANCE_TRANSITION}
 				>
 					{" "}
 					<Subtitle

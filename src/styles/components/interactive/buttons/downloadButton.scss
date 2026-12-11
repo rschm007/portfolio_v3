@@ -40,3 +40,10 @@
     padding: 0 0.5rem;
   }
 }
+
+@include mixins.for-size(phone-only) {
+  .download_button {
+    min-height: 44px;
+    align-items: center;
+  }
+}

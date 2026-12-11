@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ButtonProps } from "@types";
 import { Icon } from "../../../icon";
+import { ENTRANCE_OFFSET_Y, ENTRANCE_TRANSITION } from "../../../motion";
 
 // framer-motion wrapper around react-router's NavLink (for the entrance animation)
 const MotionNavLink = motion.create(NavLink);
@@ -20,9 +21,9 @@ export const LinkButton = ({
 	initialOpacity = 0,
 	animateOpacity = 1,
 	exitOpacity = 0,
-	initialY = -50,
+	initialY = ENTRANCE_OFFSET_Y,
 	animateY = 0,
-	exitY = -50,
+	exitY = ENTRANCE_OFFSET_Y,
 	relativeLink = true,
 }: LinkButtonProps) => {
 	const motionProps = {
@@ -30,6 +31,7 @@ export const LinkButton = ({
 		initial: { opacity: initialOpacity, y: initialY },
 		animate: { opacity: animateOpacity, y: animateY },
 		exit: { opacity: exitOpacity, y: exitY },
+		transition: ENTRANCE_TRANSITION,
 	};
 
 	const inner = (
