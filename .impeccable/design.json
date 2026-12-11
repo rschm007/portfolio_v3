@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-09T00:00:00Z",
+  "generatedAt": "2026-12-11T01:47:27Z",
   "title": "Design System: Robert Schmahl — Portfolio",
   "extensions": {
     "colorMeta": {
@@ -8,73 +8,262 @@
         "role": "primary",
         "displayName": "Ember Bright",
         "canonical": "#ff7800",
-        "tonalRamp": ["#3a1900", "#5c2800", "#8a3d00", "#c15600", "#ff7800", "#ff9a3d", "#ffbf85", "#ffe3c7"]
+        "tonalRamp": [
+          "#3a1900",
+          "#5c2800",
+          "#8a3d00",
+          "#c15600",
+          "#ff7800",
+          "#ff9a3d",
+          "#ffbf85",
+          "#ffe3c7"
+        ]
       },
       "warm-peru": {
         "role": "secondary",
         "displayName": "Warm Peru",
         "canonical": "#da9e6e",
-        "tonalRamp": ["#2e1f11", "#4d3420", "#754d2f", "#a26f45", "#da9e6e", "#e3b58c", "#edcdad", "#f6e6d3"]
+        "tonalRamp": [
+          "#2e1f11",
+          "#4d3420",
+          "#754d2f",
+          "#a26f45",
+          "#da9e6e",
+          "#e3b58c",
+          "#edcdad",
+          "#f6e6d3"
+        ]
       },
       "campfire-maroon": {
         "role": "tertiary",
         "displayName": "Campfire Maroon",
         "canonical": "#7c1414",
-        "tonalRamp": ["#180404", "#2c0808", "#520e0e", "#7c1414", "#a51e1e", "#c94a4a", "#dd8181", "#f0bebe"]
+        "tonalRamp": [
+          "#180404",
+          "#2c0808",
+          "#520e0e",
+          "#7c1414",
+          "#a51e1e",
+          "#c94a4a",
+          "#dd8181",
+          "#f0bebe"
+        ]
       },
       "moonlit-sage": {
         "role": "neutral",
         "displayName": "Moonlit Sage",
         "canonical": "#bdd6be",
-        "tonalRamp": ["#15201a", "#243728", "#3d5b3f", "#658a63", "#93b590", "#bdd6be", "#d7e7d6", "#eef5ee"]
+        "tonalRamp": [
+          "#15201a",
+          "#243728",
+          "#3d5b3f",
+          "#658a63",
+          "#93b590",
+          "#bdd6be",
+          "#d7e7d6",
+          "#eef5ee"
+        ]
       },
       "forest-night": {
         "role": "neutral",
         "displayName": "Forest Night",
         "canonical": "#010b12",
-        "tonalRamp": ["#000203", "#010b12", "#031824", "#0b2635", "#173a4c", "#2c5468", "#4d7488", "#7fa2b2"]
+        "tonalRamp": [
+          "#000203",
+          "#010b12",
+          "#031824",
+          "#0b2635",
+          "#173a4c",
+          "#2c5468",
+          "#4d7488",
+          "#7fa2b2"
+        ]
       },
       "ember-lit-charcoal": {
         "role": "neutral",
         "displayName": "Ember-lit Charcoal",
         "canonical": "#0b1c26",
-        "tonalRamp": ["#04090c", "#0b1c26", "#122a38", "#1c3d4e", "#2c5568", "#437284", "#6293a5", "#8ebac9"]
+        "tonalRamp": [
+          "#04090c",
+          "#0b1c26",
+          "#122a38",
+          "#1c3d4e",
+          "#2c5568",
+          "#437284",
+          "#6293a5",
+          "#8ebac9"
+        ]
       },
       "soot-black": {
         "role": "neutral",
         "displayName": "Soot Black",
         "canonical": "#181a18",
-        "tonalRamp": ["#000000", "#0a0b0a", "#181a18", "#2c2e2c", "#464846", "#666866", "#8c8e8c", "#bbbdbb"]
+        "tonalRamp": [
+          "#000000",
+          "#0a0b0a",
+          "#181a18",
+          "#2c2e2c",
+          "#464846",
+          "#666866",
+          "#8c8e8c",
+          "#bbbdbb"
+        ]
       },
       "deep-night-blue": {
         "role": "neutral",
         "displayName": "Deep Night Blue",
         "canonical": "#031e25",
-        "tonalRamp": ["#000304", "#031e25", "#08333d", "#0f4c58", "#1b6a78", "#2e8c9a", "#4fb1bd", "#87d4dc"]
+        "tonalRamp": [
+          "#000304",
+          "#031e25",
+          "#08333d",
+          "#0f4c58",
+          "#1b6a78",
+          "#2e8c9a",
+          "#4fb1bd",
+          "#87d4dc"
+        ]
+      },
+      "ember-glow": {
+        "role": "primary",
+        "displayName": "Ember Glow",
+        "canonical": "#ff9933",
+        "tonalRamp": [
+          "#201409",
+          "#43260a",
+          "#793d02",
+          "#ad5700",
+          "#ff9933",
+          "#ffbd7a",
+          "#f8cca0",
+          "#f7ede4"
+        ]
+      },
+      "logo-badge": {
+        "role": "neutral",
+        "displayName": "Logo Badge",
+        "canonical": "#0b232d",
+        "tonalRamp": [
+          "#0d171b",
+          "#0b232d",
+          "#152d37",
+          "#194c61",
+          "#195066",
+          "#226c8b",
+          "#b1d7e7",
+          "#e7f0f3"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero h1 on Main/About/Contact/Services (Ember Bright) and Work (Moonlit Sage)." },
-      "headline": { "displayName": "Headline", "purpose": "Global h2 default." },
-      "title": { "displayName": "Title", "purpose": "Card titles and section titles (.card h3, .work_section__title, case-study h2)." },
-      "body": { "displayName": "Body", "purpose": "Card copy, case-study prose, experience summaries. Declared font-family (UniversLT57CondensedRegular) is not shipped; see DESIGN.md Do's and Don'ts — renders as generic sans-serif fallback." },
-      "label": { "displayName": "Label", "purpose": "Form field labels (uppercase), tech-stack chips, metric labels." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero h1 on Main/About/Contact/Services (Ember Bright) and Work (Moonlit Sage)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Global h2 default."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and section titles (.card h3, .work_section__title, case-study h2)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Card copy, case-study prose, experience summaries. Declared font-family (UniversLT57CondensedRegular) is not shipped; see DESIGN.md Do's and Don'ts — renders as generic sans-serif fallback."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels (uppercase), tech-stack chips, metric labels."
+      },
+      "display-large": {
+        "displayName": "Display — Large",
+        "purpose": "Work-page hero h1 only (Moonlit Sage); 100px, 55px on phone."
+      },
+      "display-large-phone": {
+        "displayName": "Display — Large (phone)",
+        "purpose": "Phone-width size of the Work-page hero: 55px / 64px line-height."
+      },
+      "label-compact": {
+        "displayName": "Label — Compact",
+        "purpose": "The contact FAB's phone-width label (15px)."
+      },
+      "icon-scale-xl": {
+        "displayName": "Icon scale xl",
+        "purpose": "About flip-card skill icon (58px)."
+      },
+      "icon-scale-xl-phone": {
+        "displayName": "Icon scale xl-phone",
+        "purpose": "About flip-card skill icon on phones (40px)."
+      },
+      "icon-scale-lg": {
+        "displayName": "Icon scale lg",
+        "purpose": "Project-card logo fallback icon (30px)."
+      },
+      "icon-scale-md": {
+        "displayName": "Icon scale md",
+        "purpose": "GitHub/external-link marks in LinkButton (21px)."
+      },
+      "icon-scale-sm": {
+        "displayName": "Icon scale sm",
+        "purpose": "External-link mark (20px)."
+      }
     },
     "shadows": [
-      { "name": "panel-ambient", "value": "0px 8px 16px rgba(0,0,0,0.6)", "purpose": "Default resting shadow for cards, about-cards, testimonials, nav menu, contact form." },
-      { "name": "featured-glow", "value": "0px 8px 16px rgba(0,0,0,0.6), 0 0 22px rgba(255,153,51,0.15)", "purpose": "Added ring on the one flagship project card." },
-      { "name": "firelight-hover-glow", "value": "drop-shadow(0 0 14px rgba(255,153,51,0.5))", "purpose": "Hover/focus glow on primary pills and the About flip-card." }
+      {
+        "name": "panel-ambient",
+        "value": "0px 8px 16px rgba(0,0,0,0.6)",
+        "purpose": "Default resting shadow for cards, about-cards, testimonials, nav menu, contact form."
+      },
+      {
+        "name": "featured-glow",
+        "value": "0px 8px 16px rgba(0,0,0,0.6), 0 0 22px rgba(255,153,51,0.15)",
+        "purpose": "Added ring on the one flagship project card."
+      },
+      {
+        "name": "firelight-hover-glow",
+        "value": "drop-shadow(0 0 14px rgba(255,153,51,0.5))",
+        "purpose": "Hover/focus glow on primary pills and the About flip-card."
+      }
     ],
     "motion": [
-      { "name": "transition-standard", "value": "all 250ms ease-in-out", "purpose": "Default transition timing from the `transition` mixin, used across hover/focus states." },
-      { "name": "campfire-loop", "value": "keyframes: scaleUpDown/scaleHeight/shake/particleUp/glow/dash", "purpose": "Looping decorative animation for the fixed campfire; neutralized site-wide under prefers-reduced-motion." }
+      {
+        "name": "transition-standard",
+        "value": "all 250ms ease-in-out",
+        "purpose": "Default transition timing from the `transition` mixin, used across hover/focus states."
+      },
+      {
+        "name": "campfire-loop",
+        "value": "keyframes: scaleUpDown/scaleHeight/shake/particleUp/glow/dash",
+        "purpose": "Looping decorative animation for the fixed campfire; neutralized site-wide under prefers-reduced-motion."
+      },
+      {
+        "name": "entrance-ease-out",
+        "value": "300ms cubic-bezier(0.22, 1, 0.36, 1), from y -16px",
+        "purpose": "Shared entrance for headers, cards and buttons (src/components/motion.ts); content is readable almost immediately."
+      }
     ],
     "breakpoints": [
-      { "name": "phone-only", "value": "max-width: 599px" },
-      { "name": "tablet-portrait-up", "value": "600px–1100px" },
-      { "name": "tablet-landscape-up", "value": "min-width: 900px" },
-      { "name": "desktop-up", "value": "min-width: 1200px" },
-      { "name": "big-desktop-up", "value": "min-width: 1800px" }
+      {
+        "name": "phone-only",
+        "value": "max-width: 599px"
+      },
+      {
+        "name": "tablet-portrait-up",
+        "value": "600px–1100px"
+      },
+      {
+        "name": "tablet-landscape-up",
+        "value": "min-width: 900px"
+      },
+      {
+        "name": "desktop-up",
+        "value": "min-width: 1200px"
+      },
+      {
+        "name": "big-desktop-up",
+        "value": "min-width: 1800px"
+      }
     ]
   },
   "components": [
@@ -141,6 +330,14 @@
       "description": "Signature fixed background: treeline, star field, moon, and CSS-built campfire (flame, smoke, logs, rocks). Simplified single-flame excerpt for preview purposes.",
       "html": "<div class=\"ds-fire\"><div class=\"ds-fire__glow\"></div><div class=\"ds-fire__flame\"></div></div>",
       "css": ".ds-fire { position: relative; width: 80px; height: 80px; } .ds-fire__flame { position: absolute; inset: 0; background-image: radial-gradient(farthest-corner at 10px 0, #d43322 0%, #ef5a00 95%); border-radius: 0 40% 60% 40%; transform: scaleX(0.8) rotate(45deg); filter: drop-shadow(0 0 10px #d43322); animation: ds-scaleUpDown 3s ease-out infinite; } .ds-fire__glow { position: absolute; inset: 0; margin: auto; width: 30%; box-shadow: 0 0 90px 50px rgba(255,208,0,0.8), 0 0 120px 70px rgba(255,136,0,0.9); opacity: 0.8; } @keyframes ds-scaleUpDown { 0%, 100% { transform: scaleY(1) scaleX(1); } 50%, 90% { transform: scaleY(1.1); } 75% { transform: scaleY(0.95); } }"
+    },
+    {
+      "name": "Marquee Toggle",
+      "kind": "custom",
+      "refersTo": "marquee-toggle",
+      "description": "44px round pause/play control for the auto-scrolling logo carousel.",
+      "html": "<button class=\"ds-marquee-toggle\" aria-label=\"Pause logo scroll\" aria-pressed=\"false\"><svg viewBox=\"0 0 320 512\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M48 64C21.5 64 0 85.5 0 112V400c0 26.5 21.5 48 48 48H80c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H48zm192 0c-26.5 0-48 21.5-48 48V400c0 26.5 21.5 48 48 48h32c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H240z\"/></svg></button>",
+      "css": ".ds-marquee-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(189,214,190,0.22); border-radius: 999px; background-color: rgba(189,214,190,0.06); color: #bdd6be; cursor: pointer; transition: filter 0.2s ease-in-out; } .ds-marquee-toggle:hover, .ds-marquee-toggle:focus-visible { filter: drop-shadow(0 0 12px rgba(255,120,0,0.5)); } .ds-marquee-toggle:focus-visible { outline: 3px solid #bdd6be; outline-offset: 3px; }"
     }
   ],
   "narrative": {
@@ -153,22 +350,39 @@
       "Pill shapes (999px radius) mark primary and tag-like actions; 10px rounded rectangles are the default panel/card shape."
     ],
     "rules": [
-      { "name": "The One Ember Rule", "body": "Ember Bright is the only saturated, high-chroma color in the system. It marks the single most important action or number on a screen (one CTA, one hero heading, one stat) — never used decoratively or repeated so often it stops reading as \"the fire.\"", "section": "colors" },
-      { "name": "The Loud/Quiet Split Rule", "body": "Montserrat is reserved for h1–h4; everything else (h5/h6, p, ul/li, span, form fields) uses the body stack. Don't introduce a third family — the split is binary on purpose.", "section": "typography" },
-      { "name": "The Glow-Not-Shadow-Darken Rule", "body": "Hover/focus feedback on this site is a warm-hued glow (drop-shadow) plus a slight scale-up, never a darker/lighter fill swap. It's the one interaction signature repeated across every clickable primitive.", "section": "elevation" }
+      {
+        "name": "The One Ember Rule",
+        "body": "Ember Bright is the only saturated, high-chroma color in the system. It marks the single most important action or number on a screen (one CTA, one hero heading, one stat) — never used decoratively or repeated so often it stops reading as \"the fire.\"",
+        "section": "colors"
+      },
+      {
+        "name": "The Loud/Quiet Split Rule",
+        "body": "Montserrat is reserved for h1–h4; everything else (h5/h6, p, ul/li, span, form fields) uses the body stack. Don't introduce a third family — the split is binary on purpose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow-Not-Shadow-Darken Rule",
+        "body": "Hover/focus feedback on this site is a warm-hued glow (drop-shadow) plus a slight scale-up, never a darker/lighter fill swap. It's the one interaction signature repeated across every clickable primitive.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do use Ember Bright (#ff7800) as the only saturated accent per screen — one CTA, one hero heading, one highlighted stat.",
       "Do signal hover/focus with a warm drop-shadow glow plus a small scale transform, matching the accent hue in play (Ember or Peru).",
       "Do build new panels as frosted glass over the night scene (backdrop-filter: blur) rather than opaque fills, and fall back to an opaque neutral (#010b12/#0b1c26) only where the fixed campfire sits directly behind scrolling content (mobile, or dense text blocks that need a legibility halo).",
       "Do keep the pill (999px) for CTA/tag-shaped elements and 10px rounded rectangles for panels; don't mix in a third radius scale.",
-      "Do respect prefers-reduced-motion for any new decorative animation, matching the existing site-wide neutralization."
+      "Do respect prefers-reduced-motion for any new decorative animation, matching the existing site-wide neutralization.",
+      "Do keep entrances to a short ease-out (300ms, from a 16px offset) so content is readable almost immediately; the shared values live in src/components/motion.ts.",
+      "Do align new phone layouts to the shared 5% gutter, and give any new tappable control a 44px target (inline paragraph links excepted).",
+      "Do put any auto-moving content behind a pause control that works on touch."
     ],
     "donts": [
       "Don't introduce a second saturated accent color alongside Ember Bright — Peru and Maroon exist specifically as muted/secondary, not competing accents.",
       "Don't signal interactive state with a fill-color swap or a darkening shadow — this system's signature is a colored glow, not a tonal shift.",
       "Don't rely on the UniversLT57CondensedRegular body font as if it renders — it is not loaded anywhere in the build (only Montserrat is fetched from Google Fonts), so body text is actually rendering in the browser's generic sans-serif fallback today. Fix the load or set the fallback stack intentionally; don't design new copy-heavy surfaces assuming a distinct branded body face is present.",
-      "Don't add hard-edged, high-offset \"neobrutalist\" shadows — every shadow in this system is soft/ambient or a diffuse colored glow."
+      "Don't add hard-edged, high-offset \"neobrutalist\" shadows — every shadow in this system is soft/ambient or a diffuse colored glow.",
+      "Don't put a blur or drop-shadow filter with an oversized region on a full-viewport layer (the treeline SVG once did, at roughly 20,000 × 10,000px). Mobile browsers silently drop the whole layer instead of rendering it.",
+      "Don't let a fixed decorative layer paint over content: scrolling page layers need their own stacking context above the stars, moon and campfire."
     ]
   }
 }
