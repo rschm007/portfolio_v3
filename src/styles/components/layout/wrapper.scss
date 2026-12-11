@@ -545,6 +545,10 @@
       margin-block: -0.6rem;
     }
 
+    .services_callout {
+      margin-inline: variables.$phone-gutter;
+    }
+
     // last lines can scroll clear of the fixed "Let's talk" pill
     #about,
     #work,
@@ -559,6 +563,7 @@
     }
 
     .about_container {
+      margin-inline: variables.$phone-gutter;
       flex-wrap: wrap;
       row-gap: 1rem;
       // cards are always expanded on mobile (no hover), so no reserve needed
@@ -567,7 +572,7 @@
 
     #work {
       .work_section {
-        margin: 1.5rem 5% 2rem;
+        margin: 1.5rem variables.$phone-gutter 2rem;
       }
 
       .experience,
@@ -603,10 +608,16 @@
       // width auto + side margins so it fills the viewport without overflowing
       // (base rule sets width 60% + margin 0 10%, which overflows on mobile)
       width: auto;
-      margin: 20% 6% 2rem;
+      margin: 20% variables.$phone-gutter 2rem;
 
       > div:nth-child(2) {
         margin-top: 1.5rem;
+      }
+
+      // 16px stops iOS Safari zooming the page when a field gains focus
+      input,
+      textarea {
+        font-size: 16px;
       }
     }
   }

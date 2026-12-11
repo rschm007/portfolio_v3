@@ -167,7 +167,7 @@
 @include mixins.for-size(phone-only) {
   #services {
     .services_section {
-      margin: 1.5rem 5% 2rem;
+      margin: 1.5rem variables.$phone-gutter 2rem;
     }
 
     // the fixed campfire sits behind scrolling content on mobile, so make the

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { CardProps } from "@types";
 import { Icon } from "../../../icon";
+import { ENTRANCE_OFFSET_Y, ENTRANCE_TRANSITION } from "../../../motion";
 
 export const AboutCard = ({
 	className = "",
@@ -11,9 +12,9 @@ export const AboutCard = ({
 	initialOpacity = 0,
 	animateOpacity = 1,
 	exitOpacity = 0,
-	initialY = -50,
+	initialY = ENTRANCE_OFFSET_Y,
 	animateY = 0,
-	exitY = -50,
+	exitY = ENTRANCE_OFFSET_Y,
 	children,
 }: CardProps) => {
 	return (
@@ -26,7 +27,7 @@ export const AboutCard = ({
 			initial={{ opacity: initialOpacity, y: initialY }}
 			animate={{ opacity: animateOpacity, y: animateY }}
 			exit={{ opacity: exitOpacity, y: exitY }}
-			transition={transition}>
+			transition={{ ...ENTRANCE_TRANSITION, ...transition }}>
 			<div className="about_card__inner">
 				<div className="about_card__face about_card__front">
 					<Icon className={icon} />

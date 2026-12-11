@@ -226,6 +226,10 @@
 
 @include mixins.for-size(phone-only) {
   #case-study {
+    .case_study {
+      margin-inline: variables.$phone-gutter;
+    }
+
     .case_study__back,
     .case_study__links a {
       display: inline-flex;
