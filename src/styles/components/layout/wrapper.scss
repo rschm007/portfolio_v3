@@ -523,7 +523,8 @@
 
       .card {
         width: 100%;
-        background-color: variables.$forestNight;
+        // same opaque surface as the Services cards
+        background-color: variables.$emberCharcoal;
         backdrop-filter: unset !important;
         -webkit-backdrop-filter: unset !important;
 
@@ -533,6 +534,13 @@
           backdrop-filter: unset !important;
         }
       }
+    }
+
+    // the bright moon sits behind the scrolling Experience text; mute it so
+    // the copy stays readable as it passes over
+    #work ~ .moon {
+      opacity: 0.25;
+      filter: none;
     }
 
     #contact .contact_container {
