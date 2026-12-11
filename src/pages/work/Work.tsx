@@ -204,7 +204,15 @@ export const Work = () => {
 						imgSrc={OmniWorldsLogo}
 						imgAlt="OmniWorlds logo"
 						imgClass="project_logo">
-						<span className="coming_soon">Coming Soon!</span>
+						<div className="flex_row card_buttons">
+							<LinkButton
+								relativeLink={false}
+								href="https://omniworlds.app/"
+								iconClassName="fas fa-external-link-alt"
+								content="Visit site"
+								className="card_button app"
+							/>
+						</div>
 					</ContentCard>
 
 					<ContentCard
